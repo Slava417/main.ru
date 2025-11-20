@@ -1,0 +1,30 @@
+import telebot
+import os
+from random import choice
+from settings import TG_API_TOKEN
+
+
+bot = telebot.TeleBot(TG_API_TOKEN)
+
+@bot.message_handler(commands=['start'])
+def start_command(message):
+    bot.send_message(message.chat.id, f'Привет, {message.from_user.first_name}!\nЯ бот, который расскажет, сколько лет разлагается тот или иной тип отходов, а также могу поделиться мемами). Можешь написать следующие слова, чтобы узнать за сколько лет разлагаются: /plastic; /glass; /batteries; /paper. Также ты можешь написать /mem, чтобы получить мемасик')
+
+@bot.message_handler(commands=['mem'])
+def send_mem(message):
+    random_mem = choice(os. listdir('images')) # 'mem2.jpeg'
+    with open(f'images/{random_mem}', 'rb') as f:
+        bot.send_photo(message.chat.id, f)
+@bot.message_handler(commands=['glass'])
+def send_glass(message):
+    bot.reply_to(message, "Стекло разлагается более тысячи лет, но некоторые источники указывают на миллион лет.")
+@bot.message_handler(commands=['plastic'])
+def send_plastic(message):
+    bot.reply_to(message, "Пластик разлагается от 100 до 1000 лет в зависимости от типа пластика. К примеру: полиэтиленовые пакеты разлагаются от 100 до 200 лет, а пластиковые бутылки разлагаются от 450 лет и более.")
+@bot.message_handler(commands=['paper'])
+def send_paper(message):
+    bot.reply_to(message, "Газетная бумага за 1-4 месяца, картон до года, а офисная бумага за 2 года из-за своей плотности и состава.")
+@bot.message_handler(commands=['batteries'])
+def send_batteries(message):
+    bot.reply_to(message, "Батарейки разлагаются от 100 до 400 лет в зависимости от химического состава батарейки. Самые быстроразлагающиеся батарейки - солевые(100-150 лет). Самые долгоразлагающиеся батарейки - свинцово-кислотные (300-400 лет).")
+bot.infinity_polling()
